@@ -1,8 +1,9 @@
 import numpy as np
 
-def matrix_multiplication(matrix_a, matrix_b):
+def matrix_multiplication(matrix_a, matrix_b) -> list[list]:
     """
-    Перемножение матриц через списки и циклы.
+    Задание 1. Функция для перемножения матриц с помощью списков и циклов.
+    Вернуть нужно матрицу в формате списка.    
     """
     m = len(matrix_a)
     n = len(matrix_a[0])
@@ -20,55 +21,72 @@ def matrix_multiplication(matrix_a, matrix_b):
 
     return result
 
-
 def functions(a_1, a_2):
     """
-    Поиск точек экстремума и общих решений для функций вида ax^2 + bx + c.
+    Задание 2. На вход поступает две строки, содержащие коэффициенты двух функций.
+    Необходимо найти точки экстремума функции и определить, есть ли у функций общие решения.
+    Вернуть нужно координаты найденных решения списком, если они есть. None, если их бесконечно много.
     """
-    def solve_quadratic(a, b, c):
-        # Решение квадратного уравнения
-        D = b**2 - 4*a*c
-        if D < 0:
-            return []  # Нет решений
-        elif D == 0:
-            return [-b / (2*a)]  # Одно решение
-        else:
-            x1 = (-b + np.sqrt(D)) / (2*a)
-            x2 = (-b - np.sqrt(D)) / (2*a)
-            return [x1, x2]
+    if a_1 == a_2:
+        return None
 
-    # Коэффициенты для первой функции
-    a1, b1, c1 = a_1
-    a2, b2, c2 = a_2
+    a11, a12, a13 = map(float, a_1.split())
+    a21, a22, a23 = map(float, a_2.split())
 
-    # Точки экстремума: x = -b / (2a)
-    extremum_1 = -b1 / (2*a1)
-    extremum_2 = -b2 / (2*a2)
+    def F(x):
+        return a11 * x ** 2 + a12 * x + a13
 
-    # Проверка общих решений (равенство функций)
-    solutions = solve_quadratic(a1 - a2, b1 - b2, c1 - c2)
+    if a11 != 0:
+        x_extr_f = (-a12) / (2 * a11)
+    if a21 != 0:
+        x_extr_p = (-a22) / (2 * a21)
 
-    return [extremum_1, extremum_2, solutions]
+    solutions = []
+
+    a = a11 - a21
+    b = a12 - a22
+    c = a13 - a23
+
+    discriminant = b ** 2 - 4 * a * c
+
+    if a == 0:
+        if b != 0:
+            x = -c / b
+            solutions.append((x, F(x)))
+    elif discriminant > 0:
+        x1 = (-b + discriminant ** 0.5) / (2 * a)
+        x2 = (-b - discriminant ** 0.5) / (2 * a)
+        solutions.append((x1, F(x1)))
+        solutions.append((x2, F(x2)))
+
+    return solutions
 
 
 def skew(x):
     """
-    Расчет коэффициента асимметрии.
+    Задание 3. Функция для расчета коэффициента асимметрии.
+    Необходимо вернуть значение коэффициента асимметрии, округленное до 2 знаков после запятой.
     """
     n = len(x)
-    mean = sum(x) / n
-    stddev = (sum((xi - mean) ** 2 for xi in x) / (n - 1)) ** 0.5
-    skewness = (sum((xi - mean) ** 3 for xi in x) * n) / ((n - 1) * (n - 2) * stddev**3)
-    return round(skewness, 2)
+    mean_x = np.mean(x)
+
+    m3 = np.sum((x - mean_x) ** 3) / n
+    q = np.sum((x - mean_x) ** 2) / n
+
+    A3 = m3 / (q ** (3 / 2))
+    return round(A3, 2)
 
 
 def kurtosis(x):
     """
-    Расчет коэффициента эксцесса.
+    Задание 3. Функция для расчета коэффициента эксцесса.
+    Необходимо вернуть значение коэффициента эксцесса, округленное до 2 знаков после запятой.
     """
     n = len(x)
-    mean = sum(x) / n
-    stddev = (sum((xi - mean) ** 2 for xi in x) / (n - 1)) ** 0.5
-    kurtosis_value = ((sum((xi - mean) ** 4 for xi in x) * n * (n + 1)) / 
-                      ((n - 1) * (n - 2) * (n - 3) * stddev**4)) - (3 * (n - 1)**2) / ((n - 2) * (n - 3))
-    return round(kurtosis_value, 2)
+    mean_x = np.mean(x)
+
+    m4 = np.sum((x - mean_x)**4) / n
+    q = np.sum((x - mean_x) ** 2) / n
+
+    E4 = m4 / (q ** 2) - 3
+    return round(E4, 2)

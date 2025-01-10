@@ -92,3 +92,4 @@ class MATHTestCase(unittest.TestCase):
         random_integers = [random.randint(1, 99) for _ in range(10000)]
         self.assertEqual(basic_math.kurtosis(random_floats), round(scipy.stats.kurtosis(random_floats), 2))
         self.assertEqual(basic_math.kurtosis(random_integers), round(scipy.stats.kurtosis(random_integers), 2))
+        
