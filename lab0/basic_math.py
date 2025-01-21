@@ -16,9 +16,9 @@ def matrix_multiplication(matrix_a, matrix_b):
         for k in range(p):
           for j in range(n):
             result[i][k] += matrix_a[i][j] * matrix_b[j][k]
-      print(*result, sep='\n')
+      return result
     else:
-      print("wrong matrix length")
+      raise ValueError("wrong length")
 
 
 def functions(a_1, a_2):
@@ -78,7 +78,7 @@ def skew(x):
     m4 = sum((i - xavg) ** 4 for i in x) / n
 
     A3 = m3 / (m2 ** 0.5) ** 3
-    print(A3)
+    return A3
 
 
 def kurtosis(x):
@@ -95,4 +95,5 @@ def kurtosis(x):
     m4 = sum((i - xavg) ** 4 for i in x) / n
 
     E4 = m4 / (m2 ** 2) - 3
-    print(E4)
+    return E4
+
