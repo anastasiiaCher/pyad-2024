@@ -7,22 +7,16 @@ def matrix_multiplication(matrix1, matrix2):
     Задание 1. Функция для перемножения матриц с помощью списков и циклов.
     Вернуть нужно матрицу в формате списка.
     """
+    if len(matrix1[0]) != len(matrix2):
+        raise ValueError()
 
-    def matrix_multiplication(matrix1, matrix2):
-        """
-        Задание 1. Функция для перемножения матриц с помощью списков и циклов.
-        Вернуть нужно матрицу в формате списка.
-        """
-        if len(matrix1[0]) != len(matrix2):
-            raise ValueError()
+    matrix_result = [[0 for _ in range(len(matrix2[0]))] for _ in range(len(matrix1))]
 
-        matrix_result = [[0 for _ in range(len(matrix2[0]))] for _ in range(len(matrix1))]
-
-        for i in range(len(matrix1)):
-            for j in range(len(matrix1[0])):
-                for k in range(len(matrix2[0])):
-                    matrix_result[i][k] += matrix1[i][j] * matrix2[j][k]
-        return matrix_result
+    for i in range(len(matrix1)):
+        for j in range(len(matrix1[0])):
+            for k in range(len(matrix2[0])):
+                matrix_result[i][k] += matrix1[i][j] * matrix2[j][k]
+    return matrix_result
     
 
 
@@ -96,3 +90,9 @@ def kurtosis(x):
     E_4 = m_4 / (sigma ** 4) - 3
     return round(E_4, 2)
 
+a1 = [[1, 2, 3],
+     [4, 5, 6]]
+b1 = [[7, 8],
+     [9, 10],
+     [11, 12]]
+print(matrix_multiplication(a1, b1))
