@@ -95,3 +95,4 @@ def kurtosis(x):
     m_4 = sum([(num - x_e) ** 4 for num in x]) / len(x)
     E_4 = m_4 / (sigma ** 4) - 3
     return round(E_4, 2)
+
