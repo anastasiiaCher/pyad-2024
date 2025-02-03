@@ -2,22 +2,22 @@ import numpy as np
 import scipy as sc
 
 
-def matrix_multiplication(matrix1, matrix2):
+def matrix_multiplication(matrix_a, matrix_b):
     """
     Задание 1. Функция для перемножения матриц с помощью списков и циклов.
     Вернуть нужно матрицу в формате списка.
     """
-    if len(matrix1[0]) != len(matrix2):
-        raise ValueError()
+    if len(matrix_a[0]) != len(matrix_b):
+            raise ValueError()
 
-    matrix_result = [[0 for _ in range(len(matrix2[0]))] for _ in range(len(matrix1))]
+    matrix_result = [[0 for _ in range(len(matrix_b[0]))] for _ in range(len(matrix_a))]
 
-    for i in range(len(matrix1)):
-        for j in range(len(matrix1[0])):
-            for k in range(len(matrix2[0])):
-                matrix_result[i][k] += matrix1[i][j] * matrix2[j][k]
+    for i in range(len(matrix_a)):
+        for j in range(len(matrix_a[0])):
+            for k in range(len(matrix_b[0])):
+                matrix_result[i][k] += matrix_a[i][j] * matrix_b[j][k]
     return matrix_result
-    
+
 
 
 def functions(a_1, a_2):
@@ -28,7 +28,7 @@ def functions(a_1, a_2):
     """
     index1 = [int(a) for a in a_1.split()]
     index2 = [int(a) for a in a_2.split()]
-
+    
     if index1 == index2:
         return None
 
@@ -37,7 +37,6 @@ def functions(a_1, a_2):
 
     def P(x, index=index2):
         return index[0] * x ** 2 + index[1] * x + index[2]
-
     # минимум фукнций
     resF = sc.optimize.minimize_scalar(F)
     minimum_F = resF.fun
@@ -50,7 +49,7 @@ def functions(a_1, a_2):
     b = index1[1] - index2[1]
     c = index1[2] - index2[2]
     if a == 0 and b != 0:
-        root = -c / b
+        root = -c/b
         return [(root, F(root))]
     elif a == 0:
         return []
@@ -60,8 +59,8 @@ def functions(a_1, a_2):
         if D < 0:
             return []
 
-        root1 = (-b + (D ** 0.5)) / (2 * a)
-        root2 = (-b - (D ** 0.5)) / (2 * a)
+        root1 = (-b + (D**0.5))/(2*a)
+        root2 = (-b - (D**0.5))/(2*a)
         if D == 0:
             return [(root1, F(root1))]
         return [(root1, F(root1)), (root2, F(root2))]
@@ -89,10 +88,3 @@ def kurtosis(x):
     m_4 = sum([(num - x_e) ** 4 for num in x]) / len(x)
     E_4 = m_4 / (sigma ** 4) - 3
     return round(E_4, 2)
-
-a1 = [[1, 2, 3],
-     [4, 5, 6]]
-b1 = [[7, 8],
-     [9, 10],
-     [11, 12]]
-print(matrix_multiplication(a1, b1))
